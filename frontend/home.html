@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vahanConnect - Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --orange: #F05A28;
+  --orange-dark: #C94519;
+  --orange-light: #FFF0EB;
+  --purple: #7C3AED;
+  --purple-light: #EDE9FE;
+  --teal: #0D9488;
+  --teal-light: #CCFBF1;
+  --pink: #DB2777;
+  --pink-light: #FCE7F3;
+  --blue: #2563EB;
+  --blue-light: #DBEAFE;
+  --yellow: #D97706;
+  --yellow-light: #FEF3C7;
+  --bg: #F0EEFF;
+  --surface: #FFFFFF;
+  --text: #1E1B4B;
+  --text-2: #6D6A8A;
+  --text-3: #A8A5C0;
+  --border: rgba(100,80,200,0.12);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── BG blobs ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -120px; right: -120px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px; left: -80px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(240,90,40,0.12) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #7C3AED 100%);
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(109,40,217,0.35);
+}
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.4px;
+}
+
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #F05A28, #F59E0B);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(240,90,40,0.45);
+}
+
+.header-buttons { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; font-family: inherit;
+  cursor: pointer; border: none;
+  transition: all 0.15s; text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.22); color: #fff; }
+
+.btn-accent {
+  background: linear-gradient(135deg, #F05A28, #F59E0B);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(240,90,40,0.4);
+}
+.btn-accent:hover { box-shadow: 0 4px 14px rgba(240,90,40,0.55); transform: translateY(-1px); }
+
+.btn-sm { padding: 6px 13px; font-size: 13px; }
+
+/* ── Page ── */
+.page { max-width: 800px; margin: 0 auto; padding: 32px 20px 64px; position: relative; z-index: 1; }
+
+/* ── Hero banner ── */
+.hero {
+  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #2563EB 100%);
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(79,70,229,0.35);
+}
+.hero::before {
+  content: '🚗';
+  position: absolute; right: 28px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 72px; opacity: 0.15;
+}
+.hero h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 4px; }
+.hero p { font-size: 14px; color: rgba(255,255,255,0.75); }
+
+/* ── Section card ── */
+.section {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: 0 2px 16px rgba(100,80,200,0.07);
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.icon-orange { background: var(--orange-light); }
+.icon-purple { background: var(--purple-light); }
+.icon-teal   { background: var(--teal-light); }
+
+.section-title {
+  font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.2px;
+}
+
+.result-pill {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 20px; margin-left: 4px;
+}
+.pill-orange { background: var(--orange-light); color: var(--orange); }
+.pill-teal   { background: var(--teal-light);   color: var(--teal); }
+
+/* ── Search ── */
+.search-row { display: flex; gap: 10px; }
+
+.search-input {
+  flex: 1; height: 46px; padding: 0 16px;
+  border: 2px solid rgba(124,58,237,0.18);
+  border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; color: var(--text);
+  background: #FAFAFA; outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.search-input::placeholder { color: var(--text-3); }
+.search-input:focus { border-color: var(--purple); background: #fff; }
+
+.btn-search {
+  height: 46px; padding: 0 22px;
+  background: linear-gradient(135deg, var(--purple), #4F46E5);
+  color: #fff; border: none; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+  box-shadow: 0 2px 10px rgba(124,58,237,0.35);
+}
+.btn-search:hover { box-shadow: 0 4px 16px rgba(124,58,237,0.5); transform: translateY(-1px); }
+.btn-search:active { transform: scale(0.97); }
+
+/* ── Event card ── */
+.event-card {
+  border: 1.5px solid rgba(124,58,237,0.1);
+  border-radius: 10px;
+  padding: 16px 18px; margin-top: 12px;
+  background: #FDFCFF;
+  transition: all 0.15s;
+  position: relative; overflow: hidden;
+}
+.event-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.event-card.color-purple::before { background: var(--purple); }
+.event-card.color-teal::before   { background: var(--teal); }
+.event-card.color-orange::before { background: var(--orange); }
+.event-card.color-blue::before   { background: var(--blue); }
+.event-card.color-pink::before   { background: var(--pink); }
+
+.event-card:first-child { margin-top: 0; }
+.event-card:hover { border-color: rgba(124,58,237,0.25); box-shadow: 0 4px 16px rgba(124,58,237,0.1); }
+
+.event-name {
+  font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.15px;
+  padding-left: 10px;
+}
+
+.event-meta {
+  display: flex; gap: 12px; margin-top: 5px; padding-left: 10px; flex-wrap: wrap;
+}
+
+.event-meta-item { font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 5px; }
+
+.id-badge {
+  background: #EEF2FF; color: #4338CA;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 9px; border-radius: 20px;
+  font-family: 'SF Mono','Fira Code',monospace; letter-spacing: 0.3px;
+}
+
+.host-badge {
+  background: var(--teal-light); color: var(--teal);
+  font-size: 11px; font-weight: 600;
+  padding: 2px 9px; border-radius: 20px;
+}
+
+.event-actions {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(124,58,237,0.08);
+  padding-left: 10px;
+}
+
+.btn-view {
+  background: var(--purple-light); color: var(--purple);
+  border: 1.5px solid rgba(124,58,237,0.2);
+}
+.btn-view:hover { background: #DDD6FE; }
+
+.btn-qr {
+  background: var(--teal-light); color: var(--teal);
+  border: 1.5px solid rgba(13,148,136,0.2);
+}
+.btn-qr:hover { background: #99F6E4; }
+
+.btn-del {
+  background: #FFF1F2; color: #BE123C;
+  border: 1.5px solid rgba(190,18,60,0.18);
+}
+.btn-del:hover { background: #FFE4E6; }
+
+.btn-go {
+  background: linear-gradient(135deg, var(--orange), #F59E0B);
+  color: #fff; border: none;
+  box-shadow: 0 2px 10px rgba(240,90,40,0.3);
+}
+.btn-go:hover { box-shadow: 0 4px 14px rgba(240,90,40,0.45); transform: translateY(-1px); }
+
+/* ── Empty state ── */
+.empty-state { padding: 36px 20px; text-align: center; }
+.empty-icon { font-size: 34px; margin-bottom: 10px; opacity: 0.4; }
+.empty-title { font-size: 14px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+.empty-sub   { font-size: 13px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚗</div>
+    vahanConnect
+  </div>
+  <div class="header-buttons">
+    <button id="addEventBtn" style="display:none;" class="btn btn-accent"
+      onclick="window.location.href='/addEventPage'">
+      + Host event
+    </button>
+    <button id="loginBtn" class="btn btn-ghost"
+      onclick="window.location.href='/loginPage'">
+      Log in
+    </button>
+    <button id="logoutBtn" style="display:none;" class="btn btn-ghost"
+      onclick="window.location.href='/logout'">
+      Log out
+    </button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <h1>Welcome to vahanConnect 🎉</h1>
+    <p>Find events, register your vehicle, and host your own car events.</p>
+  </div>
+
+  <!-- Search -->
+  <!-- <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-orange">🔍</div>
+      <span class="section-title">Find an event</span>
+    </div>
+    <div class="search-row">
+      <input type="text" class="search-input" placeholder="Enter event ID…"
+        id="searchBar" onkeydown="if(event.key==='Enter') searchEvent()">
+      <button class="btn-search" onclick="searchEvent()">Search</button>
+    </div>
+  </div>
+
+  <!-- Results 
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">📋</div>
+      <span class="section-title">Results</span>
+      <span class="result-pill pill-orange" id="resultTag" style="display:none">0</span>
+    </div>
+    <div id="searchedEvents">
+      <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <p class="empty-title">No results yet</p>
+        <p class="empty-sub">Search by event ID above to see results</p>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Hosted events -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">🎉</div>
+      <span class="section-title">My hosted events</span>
+      <span class="result-pill pill-teal" id="hostedTag" style="display:none">0</span>
+    </div>
+    <div id="hostedEvents">
+      <div class="empty-state">
+        <div class="empty-icon">🔒</div>
+        <p class="empty-title">Not logged in</p>
+        <p class="empty-sub">Log in to manage your events</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const COLORS = ['color-purple','color-teal','color-orange','color-blue','color-pink'];
+let colorIdx = 0;
+function nextColor() { return COLORS[colorIdx++ % COLORS.length]; }
+
+document.addEventListener("DOMContentLoaded", () => { checkLogin(); });
+
+async function checkLogin() {
+  try {
+    const response = await fetch("/session");
+    const data = await response.json();
+    if (data.loggedIn) {
+      document.getElementById("loginBtn").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "inline-flex";
+      document.getElementById("addEventBtn").style.display = "inline-flex";
+      loadHostedEvents();
+    } else {
+      document.getElementById("loginBtn").style.display = "inline-flex";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("addEventBtn").style.display = "none";
+    }
+  } catch (error) { console.error(error); }
+}
+
+async function loadHostedEvents() {
+  try {
+    const response = await fetch("/myEvents");
+    const events = await response.json();
+    const container = document.getElementById("hostedEvents");
+    const tag = document.getElementById("hostedTag");
+    container.innerHTML = "";
+    if (events.length === 0) {
+      container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><p class="empty-title">No events yet</p><p class="empty-sub">Host your first event to get started</p></div>`;
+      return;
+    }
+    tag.textContent = events.length;
+    tag.style.display = "inline-flex";
+    events.forEach(event => {
+      const card = document.createElement("div");
+      card.className = `event-card ${nextColor()}`;
+      card.innerHTML = `
+        <div class="event-name">${event.eventName}</div>
+        <div class="event-meta">
+          <span class="event-meta-item"><span class="id-badge">${event.eventId}</span></span>
+          ${event.eventHost ? `<span class="event-meta-item"><span class="host-badge">👤 ${event.eventHost}</span></span>` : ""}
+        </div>
+        <div class="event-actions">
+          <button class="btn btn-view btn-sm" onclick="viewEntries('${event.eventId}')">View entries</button>
+          <button class="btn btn-qr btn-sm" onclick="downloadQR('${event.eventId}')">Download QR</button>
+          <button class="btn btn-del btn-sm" onclick="deleteEvent('${event.eventId}')">Delete</button>
+        </div>`;
+      container.appendChild(card);
+    });
+  } catch (error) { console.error(error); }
+}
+
+async function searchEvent() {
+  const eventId = document.getElementById("searchBar").value.trim();
+  
+  if (!eventId) { document.getElementById("searchBar").focus(); return; }
+  const container = document.getElementById("searchedEvents");
+  const tag = document.getElementById("resultTag");
+  container.innerHTML = `<div class="empty-state"><p class="empty-title" style="color:var(--text-3)">Searching…</p></div>`;
+  tag.style.display = "none";
+  try {
+    const response = await fetch(`/event/${eventId}`);
+    const event = await response.json();
+    if (!event) {
+      container.innerHTML = `<div class="empty-state"><div class="empty-icon">❌</div><p class="empty-title">Event not found</p><p class="empty-sub">Check the ID and try again</p></div>`;
+      return;
+    }
+    tag.textContent = "1"; tag.style.display = "inline-flex";
+    container.innerHTML = `
+      <div class="event-card color-orange">
+        <div class="event-name">${event.eventName}</div>
+        <div class="event-meta">
+          <span class="event-meta-item"><span class="id-badge">${event.eventId}</span></span>
+          ${event.eventHost ? `<span class="event-meta-item"><span class="host-badge">👤 ${event.eventHost}</span></span>` : ""}
+        </div>
+        <div class="event-actions">
+          <button class="btn btn-go btn-sm" onclick="registerVehicle('${event.eventId}')">View event →</button>
+        </div>
+      </div>`;
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = `<div class="empty-state"><p class="empty-title" style="color:#BE123C">No Event Found</p></div>`;
+  }
+}
+
+function registerVehicle(eventId) { window.location.href = `/eventPage?eventId=${eventId}`; }
+function viewEntries(eventId) { window.location.href = `/eventPage?eventId=${eventId}`; }
+
+function downloadQR(eventId) {
+  const link = document.createElement('a');
+  link.href = `/api/download-qr/${eventId}`;
+  link.download = `${eventId}-QR.png`;
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+
+async function deleteEvent(eventId) {
+  if (!confirm('Delete this event? This cannot be undone.')) return;
+  const response = await fetch(`/deleteEvent/${eventId}`, { method: 'DELETE' });
+  const result = await response.json();
+  if (result.success) { alert('Event deleted'); location.reload(); }
+}
+</script>
+</body>
+</html>

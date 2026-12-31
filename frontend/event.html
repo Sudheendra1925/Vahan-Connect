@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Details - vahanConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --purple: #7C3AED;
+  --purple-dark: #5B21B6;
+  --purple-light: #EDE9FE;
+  --orange: #F05A28;
+  --orange-dark: #C94519;
+  --orange-light: #FFF0EB;
+  --teal: #0D9488;
+  --teal-light: #CCFBF1;
+  --pink: #DB2777;
+  --pink-light: #FCE7F3;
+  --blue: #2563EB;
+  --blue-light: #DBEAFE;
+  --green: #16A34A;
+  --green-light: #DCFCE7;
+  --amber: #D97706;
+  --amber-light: #FEF3C7;
+  --bg: #F0EEFF;
+  --surface: #FFFFFF;
+  --text: #1E1B4B;
+  --text-2: #6D6A8A;
+  --text-3: #A8A5C0;
+  --border: rgba(100,80,200,0.13);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body::before {
+  content: '';
+  position: fixed; top: -120px; right: -120px;
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, rgba(124,58,237,0.14) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; bottom: -100px; left: -80px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(240,90,40,0.11) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #7C3AED 100%);
+  padding: 0 32px; height: 68px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(109,40,217,0.35);
+}
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.4px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #F05A28, #F59E0B);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  box-shadow: 0 2px 8px rgba(240,90,40,0.45);
+}
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 16px; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  text-decoration: none; cursor: pointer; transition: all 0.15s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* ── Page ── */
+.page {
+  max-width: 1000px; margin: 0 auto;
+  padding: 32px 20px 64px;
+  position: relative; z-index: 1;
+}
+
+/* ── Hero banner ── */
+.hero {
+  background: linear-gradient(135deg, #0D9488 0%, #2563EB 55%, #7C3AED 100%);
+  border-radius: 16px; padding: 22px 28px;
+  margin-bottom: 22px; color: #fff;
+  position: relative; overflow: hidden;
+  box-shadow: 0 6px 28px rgba(37,99,235,0.3);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.hero::before {
+  content: '🚗';
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+  font-size: 72px; opacity: 0.12; pointer-events: none;
+}
+.hero-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 5px;
+}
+.hero-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 5px; }
+.hero-id {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px; padding: 3px 12px;
+  font-size: 12px; font-weight: 600;
+  font-family: 'SF Mono','Fira Code',monospace; color: rgba(255,255,255,0.9);
+}
+
+/* ── Stats row ── */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  margin-bottom: 22px;
+}
+.stat-card {
+  border-radius: var(--radius-sm); padding: 16px 18px;
+  display: flex; align-items: center; gap: 14px;
+  border: 1.5px solid transparent;
+}
+.stat-card-purple { background: var(--purple-light); border-color: rgba(124,58,237,0.18); }
+.stat-card-teal   { background: var(--teal-light);   border-color: rgba(13,148,136,0.18); }
+.stat-card-orange { background: var(--orange-light);  border-color: rgba(240,90,40,0.18); }
+
+.stat-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  flex-shrink: 0;
+}
+.si-purple { background: rgba(124,58,237,0.15); }
+.si-teal   { background: rgba(13,148,136,0.15); }
+.si-orange { background: rgba(240,90,40,0.15); }
+
+.stat-value { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
+.stat-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.stat-purple .stat-value { color: var(--purple); }
+.stat-teal   .stat-value { color: var(--teal); }
+.stat-orange .stat-value { color: var(--orange); }
+
+/* ── Toolbar ── */
+.toolbar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 16px rgba(100,80,200,0.07);
+}
+
+.search-wrap {
+  flex: 1; min-width: 200px;
+  position: relative;
+}
+.search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 15px; pointer-events: none;
+}
+.search-input {
+  width: 100%; height: 40px; padding: 0 14px 0 36px;
+  border: 2px solid rgba(124,58,237,0.15);
+  border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; color: var(--text);
+  background: #FAFAFA; outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.search-input::placeholder { color: var(--text-3); }
+.search-input:focus {
+  border-color: var(--purple); background: #fff;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.15s; white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-add {
+  background: linear-gradient(135deg, var(--orange), #F59E0B);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(240,90,40,0.3);
+}
+.btn-add:hover { box-shadow: 0 4px 16px rgba(240,90,40,0.45); transform: translateY(-1px); }
+
+.btn-qr {
+  background: var(--teal-light); color: var(--teal);
+  border: 1.5px solid rgba(13,148,136,0.2);
+}
+.btn-qr:hover { background: #99F6E4; }
+
+/* ── Table card ── */
+.table-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(100,80,200,0.07);
+}
+
+.table-header-row {
+  padding: 14px 20px 12px;
+  border-bottom: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.table-heading { font-size: 14px; font-weight: 700; color: var(--text); }
+.entry-count-pill {
+  background: var(--purple-light); color: var(--purple);
+  font-size: 12px; font-weight: 700;
+  padding: 2px 10px; border-radius: 20px;
+}
+
+table {
+  width: 100%; border-collapse: collapse;
+}
+
+thead tr {
+  background: linear-gradient(90deg, #F5F3FF 0%, #EEF2FF 100%);
+}
+
+th {
+  padding: 12px 16px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+  text-transform: uppercase; color: var(--text-2);
+  text-align: left; border-bottom: 1.5px solid var(--border);
+}
+
+td {
+  padding: 13px 16px;
+  font-size: 14px; color: var(--text);
+  border-bottom: 1px solid rgba(100,80,200,0.07);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr { transition: background 0.12s; }
+tbody tr:hover { background: #FAFAFF; }
+
+/* ── Row number ── */
+.row-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--purple-light); color: var(--purple);
+  font-size: 12px; font-weight: 700;
+}
+
+/* ── Vehicle badge ── */
+.vehicle-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #EFF6FF; color: #1D4ED8;
+  border: 1px solid rgba(37,99,235,0.18);
+  border-radius: 6px; padding: 4px 10px;
+  font-size: 13px; font-weight: 700;
+  font-family: 'SF Mono','Fira Code',monospace; letter-spacing: 0.8px;
+}
+
+/* ── Phone badge ── */
+.phone-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; color: var(--teal); font-weight: 500;
+}
+
+/* ── Time badge ── */
+.time-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--amber-light); color: var(--amber);
+  border-radius: 6px; padding: 3px 9px;
+  font-size: 12px; font-weight: 600;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  padding: 56px 20px; text-align: center;
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.35; }
+.empty-title { font-size: 15px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+.empty-sub   { font-size: 13px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">
+    <div class="logo-icon">🚗</div>
+    vahanConnect
+  </a>
+  <a href="/" class="back-btn">← Back</a>
+</header>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <div class="hero-label">Event details</div>
+      <div class="hero-title" id="heroTitle">Loading event…</div>
+      <div class="hero-id">🆔 <span id="heroEventId">—</span></div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card stat-card-purple">
+      <div class="stat-icon si-purple">🚘</div>
+      <div class="stat">
+        <div class="stat-value stat-purple" id="statTotal">—</div>
+        <div class="stat-label">Total entries</div>
+      </div>
+    </div>
+    <div class="stat-card stat-card-teal">
+      <div class="stat-icon si-teal">🔍</div>
+      <div class="stat">
+        <div class="stat-value stat-teal" id="statFiltered">—</div>
+        <div class="stat-label">Showing</div>
+      </div>
+    </div>
+    <div class="stat-card stat-card-orange">
+      <div class="stat-icon si-orange">⏱️</div>
+      <div class="stat">
+        <div class="stat-value stat-orange" id="statLast">—</div>
+        <div class="stat-label">Last entry</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button id="addEntryBtn" class="btn btn-add">
+      ＋ Add entry
+    </button>
+    <button class="btn btn-qr" onclick="downloadQR()">
+      ⬇️ Download QR
+    </button>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchBar"
+        class="search-input"
+        placeholder="Search vehicle number, phone, name…"
+        onkeyup="filterEntries()">
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <div class="table-header-row">
+      <span class="table-heading">Registered vehicles</span>
+      <span class="entry-count-pill" id="entryCountPill">0 entries</span>
+    </div>
+
+    <div id="main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:52px">#</th>
+            <th>Vehicle number</th>
+            <th>Contact</th>
+            <th>Name</th>
+            <th>Check-in time</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="emptyMessage"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let allEntries = [];
+let eventId = null;
+
+window.onload = () => { loadEntries(); };
+
+async function loadEntries() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    eventId = params.get("eventId");
+    if (!eventId) throw new Error("Event ID not found");
+
+    document.getElementById("heroEventId").textContent = eventId;
+
+    const response = await fetch(`/eventEntries?eventId=${eventId}`);
+    const data = await response.json();
+    allEntries = data;
+
+    updateStats(allEntries, allEntries);
+    renderTable(allEntries);
+
+    // Try to load event name
+    try {
+      const evRes = await fetch(`/event/${eventId}`);
+      const ev = await evRes.json();
+      if (ev && ev.eventName) {
+        document.getElementById("heroTitle").textContent = ev.eventName;
+        document.title = ev.eventName + " - vahanConnect";
+      }
+    } catch(_) {}
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById('emptyMessage').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <p class="empty-title">Unable to load entries</p>
+        <p class="empty-sub">Check your connection and try again.</p>
+      </div>`;
+  }
+}
+
+function updateStats(all, filtered) {
+  document.getElementById("statTotal").textContent = all.length;
+  document.getElementById("statFiltered").textContent = filtered.length;
+  const last = all.length > 0 ? (all[all.length - 1].entryTime || '—') : '—';
+  const shortLast = last.length > 10 ? last.slice(11, 16) || last : last;
+  document.getElementById("statLast").textContent = shortLast;
+}
+
+function renderTable(entries) {
+  const tbody = document.getElementById('tbody');
+  const emptyMessage = document.getElementById('emptyMessage');
+  const pill = document.getElementById('entryCountPill');
+
+  tbody.innerHTML = '';
+  pill.textContent = entries.length + (entries.length === 1 ? ' entry' : ' entries');
+
+  if (entries.length === 0) {
+    emptyMessage.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🚗</div>
+        <p class="empty-title">No entries found</p>
+        <p class="empty-sub">Try a different search or add the first entry.</p>
+      </div>`;
+    return;
+  }
+
+  emptyMessage.innerHTML = '';
+
+  entries.forEach((entry, index) => {
+    const timeStr = entry.entryTime || '—';
+    tbody.innerHTML += `
+      <tr>
+        <td><span class="row-num">${index + 1}</span></td>
+        <td><span class="vehicle-badge">🚘 ${entry.vehicleNumber || '—'}</span></td>
+        <td><span class="phone-badge">📱 ${entry.phoneNumber || '—'}</span></td>
+        <td style="font-weight:500">${entry.userName || '—'}</td>
+        <td><span class="time-badge">⏰ ${timeStr}</span></td>
+      </tr>`;
+  });
+}
+
+function filterEntries() {
+  const searchText = document.getElementById('searchBar').value.toLowerCase().trim();
+  const filtered = allEntries.filter(entry =>
+    (entry.vehicleNumber || '').toLowerCase().includes(searchText) ||
+    (entry.phoneNumber   || '').toLowerCase().includes(searchText) ||
+    (entry.userName      || '').toLowerCase().includes(searchText)
+  );
+  updateStats(allEntries, filtered);
+  renderTable(filtered);
+}
+
+document.getElementById('addEntryBtn').addEventListener('click', () => {
+  if (!eventId) { alert("Event ID not found"); return; }
+  window.location.href = `/addEntryPage?eventId=${eventId}`;
+});
+
+function downloadQR() {
+  const link = document.createElement('a');
+  link.href = `/api/download-qr/${eventId}`;
+  link.download = `${eventId}-QR.png`;
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
